@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayNest — YouTube-style video platform</title>
+<meta name="description" content="A YouTube-style video platform built by Sparsh Shukla and Yatharth Kashyap. Learning project, not affiliated with YouTube or Google.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Toggle sidebar" aria-expanded="true">&#9776;</button>
+    <button id="logoBtn" class="logo" type="button" aria-label="PlayNest home">
+      <span class="logo-mark" aria-hidden="true">&#9654;</span>
+      <span class="logo-text">Play<em>Nest</em></span>
+    </button>
+  </div>
+  <form id="searchForm" class="search-form" role="search">
+    <label class="sr-only" for="searchInput">Search videos</label>
+    <input id="searchInput" type="search" placeholder="Search videos, channels..." autocomplete="off">
+    <button id="searchBtn" class="search-btn" type="submit" aria-label="Search">Search</button>
+  </form>
+  <div class="topbar-right">
+    <button id="uploadBtn" class="upload-btn" type="button" aria-haspopup="dialog">&#43; Upload</button>
+    <div class="avatar" role="img" aria-label="Sparsh Shukla profile" title="Sparsh Shukla">SS</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <nav>
+      <button type="button" class="nav-item active" data-view="home" aria-current="page"><span aria-hidden="true">&#8962;</span> Home</button>
+      <button type="button" class="nav-item" data-view="trending"><span aria-hidden="true">&#8599;</span> Trending</button>
+      <button type="button" class="nav-item" data-view="subscriptions"><span aria-hidden="true">&#9646;</span> Subscriptions</button>
+      <button type="button" class="nav-item" data-view="library"><span aria-hidden="true">&#9825;</span> Liked videos</button>
+    </nav>
+    <div class="sidebar-note">
+      <p><strong>Subscribed channels</strong></p>
+      <ul id="subscribedList" class="subscribed-list"></ul>
+    </div>
+    <p class="sidebar-footer">Learning project. Not affiliated with YouTube or Google.</p>
+  </aside>
+
+  <main class="main">
+    <section id="feedView" aria-label="Video feed">
+      <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+      <p id="resultInfo" class="result-info" aria-live="polite"></p>
+      <div id="feed" class="feed"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <h2>No videos found</h2>
+        <p id="emptyText">Try a different search or category.</p>
+        <button id="emptyResetBtn" class="chip-btn" type="button">Show all videos</button>
+      </div>
+    </section>
+
+    <section id="watchView" class="watch-view" hidden aria-label="Watch video">
+      <button id="backBtn" class="back-btn" type="button">&larr; Back to feed</button>
+      <div class="watch-grid">
+        <div class="watch-main">
+          <video id="player" controls playsinline preload="metadata" poster="" aria-label="Video player"></video>
+          <h1 id="watchTitle" class="watch-title"></h1>
+          <div class="watch-meta-row">
+            <p id="watchStats" class="watch-stats"></p>
+            <div class="action-row">
+              <button id="likeBtn" class="action-btn" type="button" aria-pressed="false" aria-label="Like this video"></button>
+              <button id="dislikeBtn" class="action-btn" type="button" aria-pressed="false" aria-label="Dislike this video"></button>
+            </div>
+          </div>
+          <div class="channel-row">
+            <div class="channel-info">
+              <div id="watchChannelAvatar" class="channel-avatar" aria-hidden="true"></div>
+              <div>
+                <p id="watchChannel" class="channel-name"></p>
+                <p id="watchChannelSub" class="channel-sub"></p>
+              </div>
+            </div>
+            <button id="subscribeBtn" class="subscribe-btn" type="button" aria-pressed="false">Subscribe</button>
+          </div>
+          <div class="description-box">
+            <p id="watchDescription"></p>
+          </div>
+          <section class="comments" aria-label="Comments">
+            <h2 id="commentsHeading">Comments</h2>
+            <form id="commentForm" class="comment-form">
+              <label class="sr-only" for="commentInput">Add a comment</label>
+              <input id="commentInput" type="text" placeholder="Add a comment (local demo)..." maxlength="300" autocomplete="off">
+              <button type="submit" class="upload-btn">Comment</button>
+            </form>
+            <ul id="commentList" class="comment-list"></ul>
+          </section>
+        </div>
+        <aside class="up-next" aria-label="Up next">
+          <h2>Up Next</h2>
+          <div id="upNextList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="uploadModal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add a video (local demo)</h2>
+      <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Close upload dialog">&#215;</button>
+    </div>
+    <p class="modal-note">This adds a card to the feed in your browser only. No file is uploaded to a server.</p>
+    <form id="uploadForm">
+      <label for="uploadTitle">Title *</label>
+      <input id="uploadTitle" type="text" required maxlength="120" placeholder="My new video">
+      <label for="uploadChannel">Channel name</label>
+      <input id="uploadChannel" type="text" maxlength="60" placeholder="Your Channel">
+      <label for="uploadThumb">Thumbnail URL</label>
+      <input id="uploadThumb" type="url" placeholder="https://picsum.photos/seed/myvideo/640/360">
+      <label for="uploadVideo">Video URL (MP4) *</label>
+      <input id="uploadVideo" type="url" required placeholder="https://example.com/video.mp4">
+      <label for="uploadCategory">Category</label>
+      <select id="uploadCategory">
+        <option>Animation</option>
+        <option>Film</option>
+        <option>Tech</option>
+        <option>Nature</option>
+        <option>Comedy</option>
+        <option>Music</option>
+        <option>Other</option>
+      </select>
+      <label for="uploadDescription">Description</label>
+      <textarea id="uploadDescription" rows="3" maxlength="500" placeholder="What is this video about?"></textarea>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="action-btn plain" type="button">Cancel</button>
+        <button class="upload-btn" type="submit">Add video</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
