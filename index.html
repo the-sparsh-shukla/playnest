@@ -22,6 +22,7 @@
     <button id="searchBtn" class="search-btn" type="submit" aria-label="Search">Search</button>
   </form>
   <div class="topbar-right">
+    <button id="queueBtn" class="upload-btn queue-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open play queue">Queue <span id="queueCount" class="queue-count">0</span></button>
     <button id="uploadBtn" class="upload-btn" type="button" aria-haspopup="dialog">&#43; Upload</button>
     <div class="avatar" role="img" aria-label="Sparsh Shukla profile" title="Sparsh Shukla">SS</div>
   </div>
@@ -31,6 +32,7 @@
   <aside id="sidebar" class="sidebar" aria-label="Main navigation">
     <nav>
       <button type="button" class="nav-item active" data-view="home" aria-current="page"><span aria-hidden="true">&#8962;</span> Home</button>
+      <button type="button" class="nav-item" data-view="shorts"><span aria-hidden="true">&#9889;</span> Shorts</button>
       <button type="button" class="nav-item" data-view="trending"><span aria-hidden="true">&#8599;</span> Trending</button>
       <button type="button" class="nav-item" data-view="subscriptions"><span aria-hidden="true">&#9646;</span> Subscriptions</button>
       <button type="button" class="nav-item" data-view="library"><span aria-hidden="true">&#9825;</span> Liked videos</button>
@@ -44,6 +46,13 @@
 
   <main class="main">
     <section id="feedView" aria-label="Video feed">
+      <section id="shortsShelf" class="shorts-shelf" aria-label="Shorts previews">
+        <div class="shelf-head">
+          <h2>Shorts</h2>
+          <button id="openShortsBtn" class="action-btn plain" type="button">Open Shorts feed &rarr;</button>
+        </div>
+        <div id="shortsShelfList" class="shorts-shelf-list"></div>
+      </section>
       <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
       <p id="resultInfo" class="result-info" aria-live="polite"></p>
       <div id="feed" class="feed"></div>
@@ -58,7 +67,15 @@
       <button id="backBtn" class="back-btn" type="button">&larr; Back to feed</button>
       <div class="watch-grid">
         <div class="watch-main">
-          <video id="player" controls playsinline preload="metadata" poster="" aria-label="Video player"></video>
+          <div id="watchSlot" class="watch-slot">
+            <video id="player" controls playsinline preload="metadata" poster="" aria-label="Video player"></video>
+          </div>
+          <div class="watch-extra-row">
+            <button id="minimizeBtn" class="action-btn plain" type="button">Minimize</button>
+            <button id="addQueueBtn" class="action-btn plain" type="button" aria-pressed="false">Add to queue</button>
+            <button id="nextBtn" class="action-btn plain" type="button">Next &#9654;</button>
+            <button id="pipBtn" class="action-btn plain" type="button" hidden>Mini window</button>
+          </div>
           <h1 id="watchTitle" class="watch-title"></h1>
           <div class="watch-meta-row">
             <p id="watchStats" class="watch-stats"></p>
@@ -96,8 +113,40 @@
         </aside>
       </div>
     </section>
+
+    <section id="shortsView" class="shorts-view" hidden aria-label="Shorts feed">
+      <div class="shorts-head">
+        <h2>Shorts</h2>
+        <p>Short clips from the same demo videos. Scroll, swipe, or use the up and down arrow keys.</p>
+      </div>
+      <div id="shortsList" class="shorts-list" tabindex="0" aria-label="Shorts feed. Use up and down arrow keys to move between shorts."></div>
+    </section>
   </main>
 </div>
+
+<div id="miniplayer" class="miniplayer" hidden aria-label="Miniplayer">
+  <div id="miniSlot" class="mini-slot"></div>
+  <div class="mini-bar">
+    <p id="miniTitle" class="mini-title">No video playing</p>
+    <div class="mini-controls">
+      <button id="miniPlayPauseBtn" class="mini-btn" type="button" aria-label="Pause video">&#10073;&#10073;</button>
+      <button id="miniNextBtn" class="mini-btn" type="button" aria-label="Play next video">Next</button>
+      <button id="miniExpandBtn" class="mini-btn" type="button" aria-label="Expand miniplayer to watch view">Expand</button>
+      <button id="miniCloseBtn" class="mini-btn" type="button" aria-label="Close miniplayer">&#215;</button>
+    </div>
+  </div>
+</div>
+
+<aside id="queuePanel" class="queue-panel" hidden aria-label="Play queue">
+  <div class="queue-head">
+    <h2>Queue</h2>
+    <button id="queueCloseBtn" class="icon-btn" type="button" aria-label="Close queue panel">&#215;</button>
+  </div>
+  <label class="queue-autoplay"><input id="autoplayToggle" type="checkbox" checked> Autoplay next video when this one ends</label>
+  <div id="queueList" class="queue-list"></div>
+  <p id="queueEmpty" class="queue-empty">Queue is empty. Use Add to queue on any video card or on the watch page.</p>
+  <button id="queueClearBtn" class="action-btn plain" type="button">Clear queue</button>
+</aside>
 
 <div id="uploadModal" class="modal-overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

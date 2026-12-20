@@ -32,8 +32,33 @@ with no build step and no backend.
 - **+ Upload** modal: add a custom video card with a title, channel name,
   thumbnail URL, video (MP4) URL and category. It appears at the front of the
   feed immediately. This is a local demo addition only — no file is uploaded.
+- **Shorts feed** — sidebar entry plus a Shorts shelf on Home. Vertical
+  snap-scrolling shorts with a muted looping video each, like/comment/subscribe
+  right on the card, and up/down arrow keys to move between them. Only the
+  short on screen plays; liking or commenting a short updates the same counts
+  and comments as the watch page. With reduced-motion settings nothing
+  autoplays — press Play on the short instead
+- **Miniplayer** — Minimize on the watch page (or Back while a video is
+  loaded) drops the same player into a corner miniplayer and it keeps playing
+  from the same spot while you browse. Expand puts it back on the watch page;
+  close stops it. A "Mini window" (picture-in-picture) button also shows up,
+  but only in browsers that support it
+- **Play queue** — "+ Queue" on any card, or Add to queue on the watch page,
+  lines videos up. The Queue button at the top opens the panel: play an item,
+  remove it, or clear the whole queue. Turn Autoplay on and the next queued
+  video (or the Up Next pick, if the queue is empty) starts when the current
+  one ends or you press Next; turn it off and playback just stops at the end.
+  The queue only lives in this page session
 - Mobile responsive down to 360px, keyboard-accessible cards and controls,
   `aria-label` / `aria-pressed` / `aria-live` attributes on interactive parts
+
+## What's new
+
+Short version: a video does not have to stop just because you left the watch
+page anymore. Open Shorts and scroll through clips, shrink a playing video
+into the miniplayer and keep browsing, or line up a queue and let it play
+through. It is all still a local demo in the browser — likes, comments,
+subscriptions and the queue are not sent to any server yet.
 
 ## Sample media
 
@@ -72,7 +97,7 @@ python3 -m http.server 8000
 playnest/
 ├── index.html   # Page structure: top bar, sidebar, feed, watch view, upload modal
 ├── style.css    # Dark YouTube-like theme, responsive layout (360px+)
-├── script.js    # Video data, search/filter, watch view, subscribe/like/comments, add-video
+├── script.js    # Video data, search/filter, watch view, shorts, miniplayer, queue, add-video
 └── README.md    # This file
 ```
 
@@ -98,6 +123,6 @@ day one) and is credited as co-author on the initial commit.
 - [ ] Video upload pipeline with file storage / streaming (replace sample MP4s)
 - [ ] Per-user subscriptions, likes and watch history persisted across sessions
 - [ ] Search suggestions, history and voice search
-- [ ] Shorts-style vertical feed and a watch-page theatre mode
+- [ ] Theatre mode for the watch page
 - [ ] Comments with replies, edit/delete, and moderation basics
 - [ ] Tests (unit for the player/feed logic, end-to-end for watch + add-video)
