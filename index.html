@@ -35,7 +35,13 @@
       <button type="button" class="nav-item" data-view="shorts"><span aria-hidden="true">&#9889;</span> Shorts</button>
       <button type="button" class="nav-item" data-view="trending"><span aria-hidden="true">&#8599;</span> Trending</button>
       <button type="button" class="nav-item" data-view="subscriptions"><span aria-hidden="true">&#9646;</span> Subscriptions</button>
-      <button type="button" class="nav-item" data-view="library"><span aria-hidden="true">&#9825;</span> Liked videos</button>
+    </nav>
+    <nav aria-label="Library">
+      <p class="sidebar-section-label">Library</p>
+      <button type="button" class="nav-item" data-view="history"><span aria-hidden="true">&#8635;</span> History</button>
+      <button type="button" class="nav-item" data-view="liked"><span aria-hidden="true">&#9825;</span> Liked videos</button>
+      <button type="button" class="nav-item" data-view="watchlater"><span aria-hidden="true">&#128340;</span> Watch Later</button>
+      <button type="button" class="nav-item" data-view="playlists"><span aria-hidden="true">&#9776;</span> Playlists</button>
     </nav>
     <div class="sidebar-note">
       <p><strong>Subscribed channels</strong></p>
@@ -73,6 +79,18 @@
           <div class="watch-extra-row">
             <button id="minimizeBtn" class="action-btn plain" type="button">Minimize</button>
             <button id="addQueueBtn" class="action-btn plain" type="button" aria-pressed="false">Add to queue</button>
+            <button id="watchLaterBtn" class="action-btn plain" type="button" aria-pressed="false">Watch Later</button>
+            <button id="watchPlaylistBtn" class="action-btn plain" type="button">Add to playlist</button>
+            <label class="speed-label" for="speedSelect">Speed
+              <select id="speedSelect" aria-label="Playback speed">
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </label>
             <button id="nextBtn" class="action-btn plain" type="button">Next &#9654;</button>
             <button id="pipBtn" class="action-btn plain" type="button" hidden>Mini window</button>
           </div>
@@ -86,9 +104,9 @@
           </div>
           <div class="channel-row">
             <div class="channel-info">
-              <div id="watchChannelAvatar" class="channel-avatar" aria-hidden="true"></div>
+              <button id="watchChannelAvatar" type="button" class="channel-avatar channel-link-btn" aria-label="Open channel page"></button>
               <div>
-                <p id="watchChannel" class="channel-name"></p>
+                <button id="watchChannel" type="button" class="channel-name channel-link-btn-text" aria-label="Open channel page"></button>
                 <p id="watchChannelSub" class="channel-sub"></p>
               </div>
             </div>
@@ -121,6 +139,15 @@
       </div>
       <div id="shortsList" class="shorts-list" tabindex="0" aria-label="Shorts feed. Use up and down arrow keys to move between shorts."></div>
     </section>
+
+    <section id="channelView" class="channel-view" hidden aria-label="Channel page">
+      <button id="channelBackBtn" class="back-btn" type="button">&larr; Back to feed</button>
+      <div id="channelPage"></div>
+    </section>
+
+    <section id="libraryView" class="library-view" hidden aria-label="Library">
+      <div id="libraryPage"></div>
+    </section>
   </main>
 </div>
 
@@ -148,22 +175,45 @@
   <button id="queueClearBtn" class="action-btn plain" type="button">Clear queue</button>
 </aside>
 
+<div id="playlistModal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
+    <div class="modal-head">
+      <h2 id="playlistModalTitle">Save to playlist</h2>
+      <button id="playlistModalCloseBtn" class="icon-btn" type="button" aria-label="Close playlist picker">&#215;</button>
+    </div>
+    <p class="modal-note" id="playlistPickerVideo"></p>
+    <div id="playlistPickerList" class="playlist-picker-list"></div>
+    <form id="playlistCreateForm" class="playlist-create-form">
+      <label for="newPlaylistName">New playlist name</label>
+      <input id="newPlaylistName" type="text" maxlength="60" placeholder="My playlist" autocomplete="off">
+      <div class="modal-actions">
+        <button id="playlistModalCancelBtn" class="action-btn plain" type="button">Cancel</button>
+        <button class="upload-btn" type="submit">Create &amp; add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="uploadModal" class="modal-overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head">
       <h2 id="modalTitle">Add a video (local demo)</h2>
       <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Close upload dialog">&#215;</button>
     </div>
-    <p class="modal-note">This adds a card to the feed in your browser only. No file is uploaded to a server.</p>
+    <p class="modal-note">No file is uploaded to a server. Pick a video file from your device to play it in this browser session only (file videos cannot survive a reload), or paste a video URL to keep it saved in this browser across reloads.</p>
     <form id="uploadForm">
       <label for="uploadTitle">Title *</label>
       <input id="uploadTitle" type="text" required maxlength="120" placeholder="My new video">
       <label for="uploadChannel">Channel name</label>
       <input id="uploadChannel" type="text" maxlength="60" placeholder="Your Channel">
+      <label for="uploadFile">Video file (play this session)</label>
+      <input id="uploadFile" type="file" accept="video/*">
       <label for="uploadThumb">Thumbnail URL</label>
       <input id="uploadThumb" type="url" placeholder="https://picsum.photos/seed/myvideo/640/360">
-      <label for="uploadVideo">Video URL (MP4) *</label>
-      <input id="uploadVideo" type="url" required placeholder="https://example.com/video.mp4">
+      <label for="uploadThumbFile">Thumbnail file</label>
+      <input id="uploadThumbFile" type="file" accept="image/*">
+      <label for="uploadVideo">Video URL (MP4) — saved in this browser</label>
+      <input id="uploadVideo" type="url" placeholder="https://example.com/video.mp4">
       <label for="uploadCategory">Category</label>
       <select id="uploadCategory">
         <option>Animation</option>
@@ -178,7 +228,7 @@
       <textarea id="uploadDescription" rows="3" maxlength="500" placeholder="What is this video about?"></textarea>
       <div class="modal-actions">
         <button id="modalCancelBtn" class="action-btn plain" type="button">Cancel</button>
-        <button class="upload-btn" type="submit">Add video</button>
+        <button class="upload-btn" type="submit">Upload video</button>
       </div>
     </form>
   </div>

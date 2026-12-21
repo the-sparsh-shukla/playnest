@@ -311,3 +311,69 @@ body.mini-open .main { padding-bottom: 210px; }
   .shorts-list { scroll-behavior: auto; }
 }
 .shorts-shelf-item .short-thumb { width: 100%; height: auto; display: block; object-fit: cover; background: #1f1f1f; }
+
+/* Major update: library nav, card actions, channel pages, playlists, speed */
+.sidebar-section-label { margin: 2px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #aaa; }
+.sidebar.collapsed .sidebar-section-label { display: none; }
+.subscribed-channel-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; background: none; border: 0; color: #ddd; font-size: 13px; text-align: left; min-height: 32px; }
+.subscribed-channel-btn:hover { color: #fff; }
+.channel-link-btn { border: 0; padding: 0; }
+.channel-link-btn-text { background: none; border: 0; padding: 0; text-align: left; color: #fff; }
+.card-channel-btn { border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 13px; }
+.card-channel-btn:hover, .card-channel-link:hover { filter: brightness(1.25); }
+.card-channel-link { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.45; text-align: left; }
+.card-actions { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.card-action-btn { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,0.78); color: #fff; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.card-action-btn:hover { background: rgba(61,61,61,0.95); }
+.card-action-btn[aria-pressed="true"], .card-action-btn.is-saved { background: #6d5cff; }
+.card-delete-btn:hover { background: #b3261e; }
+.short-channel-btn { background: none; border: 0; padding: 0; pointer-events: auto; color: #ddd; cursor: pointer; text-align: left; }
+.short-channel-btn:hover { color: #fff; text-decoration: underline; }
+.speed-label { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 8px 0 14px; border: 1px solid #444; border-radius: 19px; background: transparent; color: #fff; font-size: 13px; font-weight: 600; }
+.speed-label select { min-height: 30px; background: #272727; color: #fff; border: 0; border-radius: 8px; font: inherit; font-size: 13px; padding: 0 4px; }
+.channel-view, .library-view { max-width: 1280px; margin: 0 auto; min-width: 0; }
+.channel-banner { border-radius: 16px; padding: 26px 20px; margin-bottom: 18px; overflow: hidden; }
+.channel-head { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; min-width: 0; }
+.channel-avatar-large { width: 84px; height: 84px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 28px; }
+.channel-head h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
+.channel-sub-lg { margin: 0 0 8px; color: #ddd; font-size: 13px; }
+.channel-about { margin: 0; max-width: 640px; font-size: 14px; line-height: 1.55; color: #eee; overflow-wrap: anywhere; }
+.channel-subscribe-btn { margin-left: auto; flex: 0 0 auto; }
+.library-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.library-head h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+.library-sub { margin: 0; color: #aaa; font-size: 13px; }
+.library-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.library-row { display: flex; gap: 14px; align-items: flex-start; background: #1a1a1a; border: 1px solid #272727; border-radius: 12px; padding: 10px; min-width: 0; }
+.library-thumb { position: relative; flex: 0 0 220px; width: 220px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; }
+.library-thumb .thumb { width: 100%; height: 100%; display: block; object-fit: cover; }
+.library-row-body { flex: 1 1 auto; min-width: 0; }
+.library-row-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.library-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.library-index { color: #aaa; align-self: center; }
+.library-create-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 4px; }
+.library-create-form input { flex: 1 1 220px; min-width: 0; min-height: 42px; padding: 9px 12px; border-radius: 8px; border: 1px solid #404040; background: #121212; color: #fff; font: inherit; font-size: 14px; }
+.playlist-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.playlist-card { background: #1a1a1a; border: 1px solid #272727; border-radius: 12px; padding: 10px; min-width: 0; }
+.playlist-card-main { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #272727; cursor: pointer; }
+.playlist-card-main img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.playlist-card-empty { display: flex; align-items: center; justify-content: center; }
+.playlist-card-empty .playlist-count { position: static; }
+.playlist-count { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,0.82); color: #fff; font-size: 12px; }
+.playlist-card-name { margin: 10px 2px 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.playlist-picker-list { margin: 12px 0; }
+.playlist-pick-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 10px 14px; margin-bottom: 8px; border: 1px solid #383838; border-radius: 10px; background: #272727; color: #fff; font-size: 14px; text-align: left; }
+.playlist-pick-btn:hover { background: #3d3d3d; }
+.playlist-pick-btn[aria-pressed="true"] { background: #6d5cff; border-color: #6d5cff; }
+.playlist-pick-meta { flex: 0 0 auto; font-size: 12px; color: #ccc; }
+.playlist-playall-row { margin-top: 12px; }
+@media (max-width: 760px) {
+  .library-thumb { flex-basis: 132px; width: 132px; }
+  .channel-avatar-large { width: 64px; height: 64px; font-size: 22px; }
+  .channel-head h1 { font-size: 23px; }
+  .channel-subscribe-btn { margin-left: 0; }
+  .channel-banner { padding: 20px 14px; }
+  .library-row { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
